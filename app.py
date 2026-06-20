@@ -10,6 +10,26 @@ load_dotenv() # charge la clé api depuis .env
 client = anthropic.Client() # créer un client pour interagir avec l'API d'Anthropic
 
 
+PASSWORD = "Weshici"
+
+
+ # vérifie si l'utilisateur est authentifié, sinon demande le mot de passe
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+
+if not st.session_state.authenticated:
+    st.title("Authentification")
+    password = st.text_input("Entrez le mot de passe pour accéder au chatbot :", type="password")
+    if st.button("Se connecter"):
+        if password == PASSWORD:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("Mot de passe incorrect. Veuillez réessayer.")
+    st.stop()  # Arrête l'exécution si l'utilisateur n'est pas authentifié
+
+# le rest de l'app visible seulement si l'utilisateur est authentifié
 
 with open("document.txt", "r", encoding="utf-8") as f:
     document_content = f.read()
